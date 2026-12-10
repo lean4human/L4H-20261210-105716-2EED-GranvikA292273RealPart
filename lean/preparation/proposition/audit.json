@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positivity premise excludes zero and admits one. Negative integers have no representative in the Lean binder.",
+      "clause": "positive-indices",
+      "conclusion": "The real-part equality is required at each such index, and the binder does not permit a finite or existential reading.",
+      "definitions": "The source's OFFSET is 1. The Lean natural-number domain and its strict positivity test represent exactly that indexing.",
+      "dependencies": "The quantifier and premise use Lean's usual natural numbers and strict order. The target uses no trajectory predicate.",
+      "hypotheses": "The only target hypothesis is 0 < n. Neither parity nor squarefreeness is imposed on the index.",
+      "nonvacuity": "The domain contains one and two, so the quantifier includes concrete indices of both parities.",
+      "quantifiers": "Every positive integer in the frozen statement corresponds to one natural number with 0 < n, with no upper bound.",
+      "scope_and_credit": "The positive domain comes from OEIS A292273 OFFSET 1. Granvik's FORMULA entry asks for the identity at those indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source explicitly assigns one at n = 1 and zero at indices divisible by a prime square. Index zero is outside the claim.",
+      "clause": "mobius",
+      "conclusion": "The standard Möbius value feeds both the even branch and the complex product inside the real-part expression.",
+      "definitions": "A008683 and ArithmeticFunction.moebius are the integer Möbius function. The frozen cases specify the value at one, the prime-square case and the sign for distinct prime factors.",
+      "dependencies": "Mathlib provides ArithmeticFunction.moebius with integer values, which Lean embeds into the complex numbers on the right.",
+      "hypotheses": "Positivity is the only premise. Divisibility by a prime square is part of the function's definition and leaves those indices in scope.",
+      "nonvacuity": "One realizes the stated unit value, and four is a positive example of the prime-square case.",
+      "quantifiers": "The same standard Möbius value is used at the arbitrary positive index bound in wishpool_target_prop.",
+      "scope_and_credit": "OEIS A292273 points to A008683 in the sequence definition. This clause identifies the standard function used in Granvik's conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one uses the odd branch and index two uses the even branch. The total Lean definition at zero adds no theorem obligation.",
+      "clause": "parity-sequence",
+      "conclusion": "The left side uses the specified integer sequence value embedded in the reals, preserving zero, sign and magnitude.",
+      "definitions": "For natural numbers the test n % 2 = 1 selects the odd branch with value zero. Otherwise the index is even and the value is minus the Möbius value.",
+      "dependencies": "The definition uses natural remainder modulo two and negation of Mathlib's integer Möbius value. No recursion is involved.",
+      "hypotheses": "Oddness and evenness are cases of the sequence definition. Both cases remain in scope under the sole positive-index premise.",
+      "nonvacuity": "Both branches occur within the positive domain, as witnessed by the indices one and two.",
+      "quantifiers": "The two branches specify the integer sequence at each positive index and partition the whole required domain.",
+      "scope_and_credit": "The parity formula is the NAME definition of OEIS A292273. The FORMULA section also gives an equivalent parity expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent is a natural number and the first required value is n = 1. Both parity branches and all positive multiples of prime squares remain in scope.",
+      "clause": "real-part-equality",
+      "conclusion": "The real embedding of a(n) equals the real part of the product of the complex embedding of μ(n) and the ordinary power i^n. The target asserts the identity itself.",
+      "definitions": "The frozen assumptions define i as the complex imaginary unit and Re as real part. Lean uses Complex.I, its natural power and .re applied to the entire product.",
+      "dependencies": "Mathlib supplies integer embeddings into ℝ and ℂ, complex multiplication and natural powers, and the real-part projection.",
+      "hypotheses": "The identity uses the frozen parity sequence and the standard Möbius function at all positive indices, including those with vanishing Möbius value.",
+      "nonvacuity": "The premise holds at n = 1, where the sequence value is zero and the real part of the imaginary unit is zero.",
+      "quantifiers": "The equality is universally quantified over n : ℕ with 0 < n. The exponent is the same index that appears on both sides.",
+      "scope_and_credit": "Mats Granvik proposed this equality on 6 July 2024. The pinned TrureTuring result proves the same equality. The trajectory remarks lie outside this clause.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f9142f21c6fb37b9e0ca2647faae611c1e7ca2408196fecce018f9cfa5ed54b0",
+  "repository": "lean4human/L4H-20261210-105716-2EED-GranvikA292273RealPart",
+  "reviewer_operation": "site-review-JNznkjs4htG4bK0IUPInsZG0ZvrOXVLpyfw-hYPF5a0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed OEIS entry has one explicitly posed conjecture in FORMULA entry 3. The source NAME gives both parity cases and identifies A008683. OFFSET 1 fixes the whole positive-index domain. The frozen text and Lean retain all of those obligations, including the real part of the full complex product. The preceding parity and A087003 formulas, trajectory comment and code listings state related material without posing another subquestion of Granvik's identity.",
+  "source_digest": "06882ee25b840b44053ea566c0cc12297508409b5b0ccf4e9538956c53cd7a43",
+  "target_id": "proposition"
+}

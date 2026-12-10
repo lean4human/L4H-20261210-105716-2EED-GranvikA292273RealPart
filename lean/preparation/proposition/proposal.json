@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that for every positive integer $n$",
+      "id": "positive-indices",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mu(n)$ be the Möbius function on the positive integers (OEIS A008683), with $\\mu(1)=1$, $\\mu(n)=0$ when $n$ is divisible by the square of a prime, and $\\mu(n)=(-1)^k$ when $n$ is a product of $k$ distinct primes.",
+      "id": "mobius",
+      "lean_fragment": "ArithmeticFunction.moebius n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the integer sequence $a(n)$ (OEIS A292273) for $n\\ge 1$ by $$a(n)=\\begin{cases}0 & \\text{if }n\\text{ is odd},\\\\-\\mu(n)&\\text{if }n\\text{ is even}.\\end{cases}$$",
+      "id": "parity-sequence",
+      "lean_fragment": "def GranvikA292273.a (n : ℕ) : ℤ :=\n  if n % 2 = 1 then 0 else -ArithmeticFunction.moebius n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=\\operatorname{Re}\\!\\left(\\mu(n)i^n\\right).$$",
+      "id": "real-part-equality",
+      "lean_fragment": "(GranvikA292273.a n : ℝ) = ((ArithmeticFunction.moebius n : ℂ) * Complex.I ^ n).re",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2309fa6ff8b9da57fb423eadd086560719dda12b",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition formalizes the full identity at every positive index. The fixed TrureTuring declaration supplies a proof of that proposition.",
+      "credit": "Mats Granvik proposed the identity in OEIS A292273 on 6 July 2024. Antti Karttunen created the sequence entry in 2017. The fixed TrureTuring declaration is the formal proof citation.",
+      "motivation": "The conjecture connects the parity-defined sequence of signed Möbius values with powers of the complex imaginary unit by taking a real part.",
+      "statement": "Prove that for every positive integer $n$, $$a(n)=\\operatorname{Re}\\!\\left(\\mu(n)i^n\\right).$$",
+      "title": "Granvik’s real-part conjecture for OEIS A292273"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题覆盖所有正整数下标，固定版本的 TrureTuring 声明提供同一完整命题的形式化证明。",
+      "credit": "Mats Granvik 于 2024 年 7 月 6 日在 OEIS A292273 的 FORMULA 栏提出等式。Antti Karttunen 于 2017 年创建数列条目。形式化证明引用 TrureTuring 的固定声明。",
+      "motivation": "猜想以带有莫比乌斯系数的虚数单位幂的实部，统一表示按奇偶定义的整数数列。",
+      "statement": "证明对每个正整数 $n$，均有 $$a(n)=\\operatorname{Re}\\!\\left(\\mu(n)i^n\\right).$$",
+      "title": "Granvik 的 OEIS A292273 实部恒等式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-105716-2EED-GranvikA292273RealPart",
+  "review_scope": {
+    "boundary_cases": "The offset admits one and excludes zero. Both odd and even indices remain in scope, including those divisible by a prime square.",
+    "correspondence": {
+      "conclusion": "The real embedding of the integer sequence value equals the real part of the complex Möbius value times the ordinary n-th power of the imaginary unit.",
+      "correspondence": "The frozen README states the parity cases and the full identity. The Lean definition uses the same cases, with integer scalar embeddings on the two sides and a final real-part projection.",
+      "definitions": "A008683 denotes the standard integer Möbius function. The sequence is zero at odd positive indices and minus that function at even positive indices. Lean uses that exact parity split.",
+      "hypotheses": "The offset requires a positive index, represented by a natural number with 0 < n. There are no additional assumptions.",
+      "reviewer": "site-review-JNznkjs4htG4bK0IUPInsZG0ZvrOXVLpyfw-hYPF5a0",
+      "scope": "The reference is the single conjecture in the third FORMULA entry. The A087003 formula, the trajectory comment and the program listings are adjacent material outside that conjecture.",
+      "source_statement": "OEIS A292273, FORMULA entry 3, states Granvik's conjecture a(n) = Re(A008683(n)*(i^n)). The sequence definition and OFFSET 1 give the indexing and coefficient convention."
+    },
+    "dependencies": "The target imports Mathlib for its standard Möbius, complex and real definitions. The external proof citation is separately pinned to the named TrureTuring commit.",
+    "domains": "The index domain is the positive naturals, the sequence and Möbius values are integers, the product inside Re is complex and the equality is real.",
+    "nonvacuity": "The natural-number premise is witnessed by one, and both parity cases occur under the premise.",
+    "preparer": "site-publication-2309fa6ff8b9da57fb423eadd086560719dda12b",
+    "reviewer": "site-review-JNznkjs4htG4bK0IUPInsZG0ZvrOXVLpyfw-hYPF5a0",
+    "source_sha256": "06882ee25b840b44053ea566c0cc12297508409b5b0ccf4e9538956c53cd7a43",
+    "target_digest": "50b951f287f91043c2dbee649ff344ee91f47805fef7bc15c3694c3f2b807e95"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mats Granvik"
+    ],
+    "locator": "OEIS A292273, FORMULA, third entry, “Conjecture: a(n) = Re(A008683(n)*(i^n)).” (Mats Granvik, 6 July 2024). The sequence definition and OFFSET specify the positive-index domain.",
+    "path": "README.md",
+    "prior_credit": "Mats Granvik proposed the identity on 6 July 2024 in OEIS A292273. At revision 1161e97e2525bf5f234321685d4420c8c52f30a4, the TrureTuring project proves the entire identity for all positive natural indices in D5.S3.Arith.Mobius.GranvikMobiusRealPart.result, using the same parity definition.",
+    "revision": "2309fa6ff8b9da57fb423eadd086560719dda12b",
+    "sha256": "06882ee25b840b44053ea566c0cc12297508409b5b0ccf4e9538956c53cd7a43"
+  },
+  "source_digest": "06882ee25b840b44053ea566c0cc12297508409b5b0ccf4e9538956c53cd7a43",
+  "sources": {
+    "README.md": {
+      "sha256": "06882ee25b840b44053ea566c0cc12297508409b5b0ccf4e9538956c53cd7a43"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- OEIS A292273, using the parity definition at positive indices. -/\ndef GranvikA292273.a (n : ℕ) : ℤ :=\n  if n % 2 = 1 then 0 else -ArithmeticFunction.moebius n\n\n/-- Granvik's real-part identity for all positive indices. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    (GranvikA292273.a n : ℝ) = ((ArithmeticFunction.moebius n : ℂ) * Complex.I ^ n).re\n",
+    "state": "preparing",
+    "target_digest": "50b951f287f91043c2dbee649ff344ee91f47805fef7bc15c3694c3f2b807e95"
+  },
+  "target_id": "proposition"
+}
