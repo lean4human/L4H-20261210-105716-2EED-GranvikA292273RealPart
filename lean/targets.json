@@ -24,6 +24,30 @@
           "value": "这条猜想把仅在偶数下标可能非零的带符号莫比乌斯数列表达为 $\\mu(n)i^n$ 的实部，将奇偶定义与虚数单位的复数幂联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The offset admits one and excludes zero. Both odd and even indices remain in scope, including those divisible by a prime square.",
+        "correspondence": {
+          "conclusion": "The real embedding of the integer sequence value equals the real part of the complex Möbius value times the ordinary n-th power of the imaginary unit.",
+          "correspondence": "The frozen README states the parity cases and the full identity. The Lean definition uses the same cases, with integer scalar embeddings on the two sides and a final real-part projection.",
+          "definitions": "A008683 denotes the standard integer Möbius function. The sequence is zero at odd positive indices and minus that function at even positive indices. Lean uses that exact parity split.",
+          "hypotheses": "The offset requires a positive index, represented by a natural number with 0 < n. There are no additional assumptions.",
+          "reviewer": "site-review-JNznkjs4htG4bK0IUPInsZG0ZvrOXVLpyfw-hYPF5a0",
+          "scope": "The reference is the single conjecture in the third FORMULA entry. The A087003 formula, the trajectory comment and the program listings are adjacent material outside that conjecture.",
+          "source_statement": "OEIS A292273, FORMULA entry 3, states Granvik's conjecture a(n) = Re(A008683(n)*(i^n)). The sequence definition and OFFSET 1 give the indexing and coefficient convention."
+        },
+        "dependencies": "The target imports Mathlib for its standard Möbius, complex and real definitions. The external proof citation is separately pinned to the named TrureTuring commit.",
+        "domains": "The index domain is the positive naturals, the sequence and Möbius values are integers, the product inside Re is complex and the equality is real.",
+        "evidence": {
+          "audit_sha256": "93c4b47bb8abb128f9f8e966079e3f48e05e04f94589d9d9ba3bae90af092965",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f9142f21c6fb37b9e0ca2647faae611c1e7ca2408196fecce018f9cfa5ed54b0"
+        },
+        "nonvacuity": "The natural-number premise is witnessed by one, and both parity cases occur under the premise.",
+        "preparer": "site-publication-2309fa6ff8b9da57fb423eadd086560719dda12b",
+        "reviewer": "site-review-JNznkjs4htG4bK0IUPInsZG0ZvrOXVLpyfw-hYPF5a0",
+        "source_sha256": "06882ee25b840b44053ea566c0cc12297508409b5b0ccf4e9538956c53cd7a43",
+        "target_digest": "50b951f287f91043c2dbee649ff344ee91f47805fef7bc15c3694c3f2b807e95"
+      },
       "source": {
         "authors": [
           "Mats Granvik"
@@ -34,7 +58,7 @@
         "revision": "2309fa6ff8b9da57fb423eadd086560719dda12b",
         "sha256": "06882ee25b840b44053ea566c0cc12297508409b5b0ccf4e9538956c53cd7a43"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "50b951f287f91043c2dbee649ff344ee91f47805fef7bc15c3694c3f2b807e95"
     }
   }
