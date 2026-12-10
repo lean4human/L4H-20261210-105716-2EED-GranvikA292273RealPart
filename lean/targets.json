@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-105716-2EED-GranvikA292273RealPart",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every positive integer $n$, $$a(n)=\\operatorname{Re}\\!\\left(\\mu(n)i^n\\right).$$",
+          "title": "Granvik’s real-part conjecture for OEIS A292273",
+          "value": "The conjecture expresses the even-supported signed Möbius sequence as the real part of $\\mu(n)i^n$, linking the parity definition to complex powers of the imaginary unit."
+        },
+        "zh": {
+          "statement": "证明对每个正整数 $n$，均有 $$a(n)=\\operatorname{Re}\\!\\left(\\mu(n)i^n\\right).$$",
+          "title": "Granvik 的 OEIS A292273 实部恒等式猜想",
+          "value": "这条猜想把仅在偶数下标可能非零的带符号莫比乌斯数列表达为 $\\mu(n)i^n$ 的实部，将奇偶定义与虚数单位的复数幂联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mats Granvik"
+        ],
+        "locator": "OEIS A292273, FORMULA, third entry, “Conjecture: a(n) = Re(A008683(n)*(i^n)).” (Mats Granvik, 6 July 2024). The sequence definition and OFFSET specify the positive-index domain.",
+        "path": "README.md",
+        "prior_credit": "Mats Granvik proposed the identity on 6 July 2024 in OEIS A292273. At revision 1161e97e2525bf5f234321685d4420c8c52f30a4, the TrureTuring project proves the entire identity for all positive natural indices in D5.S3.Arith.Mobius.GranvikMobiusRealPart.result, using the same parity definition.",
+        "revision": "2309fa6ff8b9da57fb423eadd086560719dda12b",
+        "sha256": "06882ee25b840b44053ea566c0cc12297508409b5b0ccf4e9538956c53cd7a43"
+      },
+      "state": "preparing",
+      "target_digest": "50b951f287f91043c2dbee649ff344ee91f47805fef7bc15c3694c3f2b807e95"
+    }
+  }
 }
